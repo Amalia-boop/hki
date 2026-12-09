@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paparan Interaktif: Hak Kekayaan Intelektual</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f7f6; color: #333; margin: 0; padding: 20px; }
+        .container { max-width: 800px; margin: auto; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h1 { text-align: center; color: #2c3e50; }
+        .tabs { display: flex; gap: 10px; margin-bottom: 20px; border-bottom: 2px solid #eee; padding-bottom: 10px; flex-wrap: wrap; }
+        .tab-btn { padding: 10px 15px; border: none; background: #e0e0e0; cursor: pointer; border-radius: 5px; font-weight: bold; transition: 0.3s; }
+        .tab-btn:hover { background: #d1d1d1; }
+        .tab-btn.active { background: #3498db; color: white; }
+        .content { display: none; animation: fadeIn 0.5s; }
+        .content.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        ul { line-height: 1.8; }
+        .ref { margin-top: 30px; padding: 15px; background: #e8f4f8; border-left: 5px solid #3498db; font-size: 0.9em; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Hak Kekayaan Intelektual (HKI)</h1>
+    
+    <div class="tabs">
+        <button class="tab-btn active" onclick="openTab('pengantar', this)">Pengantar</button>
+        <button class="tab-btn" onclick="openTab('hakcipta', this)">Hak Cipta</button>
+        <button class="tab-btn" onclick="openTab('industri', this)">Hak Industri</button>
+        <button class="tab-btn" onclick="openTab('komunal', this)">KI Komunal</button>
+    </div>
+
+    <div id="pengantar" class="content active">
+        <h2>Mengapa HKI Penting?</h2>
+        <p>Hak Kekayaan Intelektual (HKI) adalah fondasi ekonomi kreatif. Tanpa perlindungan HKI, inovasi dan karya seni akan dengan mudah dibajak, yang pada akhirnya mematikan motivasi pencipta untuk berkarya.</p>
+        <p>HKI memberikan hak eksklusif kepada pencipta untuk mengontrol bagaimana karya mereka digunakan dan mendapatkan manfaat ekonomi dari karya tersebut.</p>
+    </div>
+
+    <div id="hakcipta" class="content">
+        <h2>Hak Cipta</h2>
+        <p>Berdasarkan UU No. 28 Tahun 2014, Hak Cipta timbul secara otomatis setelah karya diwujudkan dalam bentuk nyata.</p>
+        <ul>
+            <li><strong>Hak Moral:</strong> Hak yang melekat selamanya pada pencipta (misal: nama pencipta tidak bisa dihapus).</li>
+            <li><strong>Hak Ekonomi:</strong> Hak untuk mendapatkan royalti. Berlaku umumnya seumur hidup pencipta + 70 tahun setelahnya.</li>
+        </ul>
+    </div>
+
+    <div id="industri" class="content">
+        <h2>Hak Kekayaan Industri</h2>
+        <p>Berbeda dengan Hak Cipta yang otomatis, HKI Industri <strong>wajib didaftarkan</strong> untuk mendapatkan perlindungan hukum.</p>
+        <ul>
+            <li><strong>Paten:</strong> Melindungi invensi teknologi (Paten Biasa 20 tahun, Paten Sederhana 10 tahun).</li>
+            <li><strong>Merek:</strong> Tanda pengenal barang/jasa. Berlaku 10 tahun dan bisa diperpanjang.</li>
+            <li><strong>Desain Industri:</strong> Perlindungan atas bentuk, konfigurasi, atau komposisi warna produk.</li>
+            <li><strong>Rahasia Dagang:</strong> Informasi bisnis/teknologi yang bersifat rahasia dan bernilai ekonomi.</li>
+        </ul>
+    </div>
+
+    <div id="komunal" class="content">
+        <h2>Kekayaan Intelektual Komunal</h2>
+        <p>Kekayaan budaya Indonesia yang dimiliki secara kolektif oleh masyarakat.</p>
+        <ul>
+            <li>Ekspresi Budaya Tradisional (Tari, Lagu Daerah).</li>
+            <li>Pengetahuan Tradisional (Ramuan Jamu).</li>
+            <li>Indikasi Geografis (Kopi Gayo, Batik Pekalongan).</li>
+        </ul>
+    </div>
+
+    <div class="ref">
+        <strong>Referensi Hukum:</strong><br>
+        1. UU No. 28 Tahun 2014 tentang Hak Cipta<br>
+        2. UU No. 13 Tahun 2016 tentang Paten<br>
+        3. UU No. 20 Tahun 2016 tentang Merek dan Indikasi Geografis
+    </div>
+</div>
+
+<script>
+    function openTab(tabId, btn) {
+        var contents = document.getElementsByClassName("content");
+        for (var i = 0; i < contents.length; i++) {
+            contents[i].classList.remove("active");
+        }
+        var buttons = document.getElementsByClassName("tab-btn");
+        for (var i = 0; i < buttons.length; i++) {
+            buttons[i].classList.remove("active");
+        }
+        document.getElementById(tabId).classList.add("active");
+        btn.classList.add("active");
+    }
+</script>
+
+</body>
+</html>
